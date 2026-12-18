@@ -1,0 +1,22 @@
+
+{
+  "name": "clinical-trial-explorer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A clinical trial search and exploration platform powered by the ClinicalTrials.gov API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.11.4"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  },
+  "license": "ISC"
+}
