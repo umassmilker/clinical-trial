@@ -1,13 +1,18 @@
 import express from "express";
-import trialsRouter from './routes/trial.js';
+import trialRouter from "./routes/trial.js";
 
 const app = express();
-const port = 3000;
-app.use('/', (req, res, next) => {
-  res.send("Hello World!")
+
+app.set("view engine", "ejs");
+app.set("views", "./views");
+
+app.use("/", trialRouter);
+app.use("/", (req, res) => {
+  res.send("hello world");
 });
-app.use('/', trialsRouter);
-app.listen(port, () => {
-  console.log(`Server is running at http://localhost:${port}`);
+app.use("/", (req, res) => {
+  res.status(404).send("Not Found");
 });
-//testing
+app.listen(3000, () => {
+  console.log("Listening on http://localhost:3000");
+});

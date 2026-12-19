@@ -1,0 +1,6 @@
+<% const p = trial.protocolSection; %>
+<a href="/trial">Back to all trials</a>
+<h1><%= p.identificationModule.briefTitle %></h1>
+<p>ID: <%= p.identificationModule.nctId %></p>
+<p>Status: <%= p.statusModule.overallStatus %></p>
+<p><%= p.descriptionModule ? p.descriptionModule.briefSummary : 'No summary available.' %></p>

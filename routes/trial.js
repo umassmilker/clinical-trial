@@ -1,55 +1,29 @@
-import express from 'express';
+import express from "express";
+import { getTrials, getTrialById } from "../service/trialservice.js";
 
 const router = express.Router();
-router.get('/trial/', async (req, res) => {
-    try {
-        const id = req.params.id;
 
-        const response = await fetch(
-            `https://clinicaltrials.gov/api/v2/studies`
-        );
-
-        if (!response.ok) {
-            return res.status(response.status).json({
-                error: 'Trial not found'
-            });
-        }
-
-        const data = await response.json();
-
-        res.json(data);
-
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({
-            error: 'Unable to retrieve trial'
-        });
-    }
+router.get("/trial", async (req, res) => {
+  try {
+    const data = await getTrials(10, req.query.pageToken);
+    res.render("trials", {
+      trials: data.studies,
+      nextPageToken: data.nextPageToken,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(error.status || 500).send(error.message);
+  }
 });
-router.get('/trial/:id', async (req, res) => {
-    try {
-        const id = req.params.id;
 
-        const response = await fetch(
-            `https://clinicaltrials.gov/api/v2/studies/${id}`
-        );
-
-        if (!response.ok) {
-            return res.status(response.status).json({
-                error: 'Trial not found'
-            });
-        }
-
-        const data = await response.json();
-
-        res.json(data);
-
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({
-            error: 'Unable to retrieve trial'
-        });
-    }
+router.get("/trial/:id", async (req, res) => {
+  try {
+    const trial = await getTrialById(req.params.id);
+    res.render("trial", { trial });
+  } catch (error) {
+    console.error(error);
+    res.status(error.status || 500).send(error.message);
+  }
 });
 
 export default router;

@@ -1,0 +1,13 @@
+<h1>Clinical Trials</h1>
+
+<% trials.forEach(trial => {
+    const id = trial.protocolSection.identificationModule; %>
+    <div>
+        <h2><a href="/trial/<%= id.nctId %>"><%= id.briefTitle %></a></h2>
+        <p>ID: <%= id.nctId %></p>
+    </div>
+<% }) %>
+
+<% if (nextPageToken) { %>
+    <a href="/trial?pageToken=<%= nextPageToken %>">Next page</a>
+<% } %>
